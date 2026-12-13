@@ -54,12 +54,15 @@ import com.example.data.DateKeys
 import com.example.data.MealEntry
 import com.example.data.MealType
 import com.example.ui.components.TactileButton
-import com.example.ui.theme.CoralFlame
-import com.example.ui.theme.CoralFlameDeep
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.FlameOrangeSoft
-import com.example.ui.theme.SunGold
-import com.example.ui.theme.SunGoldDeep
+import com.example.ui.theme.AlertCrimson
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.NavyPrimaryDeep
+import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.RoyalBlue
+import com.example.ui.theme.RoyalBlueDeep
+import com.example.ui.theme.SkyCyan
+import com.example.ui.theme.SkyCyanDeep
+import com.example.ui.theme.SkyCyanSoft
 import com.example.viewmodel.TrackerUiState
 import kotlin.math.abs
 
@@ -102,7 +105,7 @@ fun MealsScreen(
                     Text(
                         text = DateKeys.formatReadableTr(state.selectedDateKey),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = FlameOrange
+                        color = RoyalBlue
                     )
                 }
             }
@@ -112,7 +115,7 @@ fun MealsScreen(
                 Card(
                     shape = RoundedCornerShape(28.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.5.dp, CoralFlame.copy(alpha = 0.35f))
+                    border = BorderStroke(1.5.dp, RoyalBlue.copy(alpha = 0.25f))
                 ) {
                     Column(
                         modifier = Modifier
@@ -129,7 +132,7 @@ fun MealsScreen(
                                 val arcSize = Size(size.width - stroke, size.height - stroke)
                                 val topLeft = Offset(stroke / 2f, stroke / 2f)
                                 drawArc(
-                                    color = FlameOrangeSoft,
+                                    color = NavyPrimarySoft,
                                     startAngle = 150f,
                                     sweepAngle = 240f,
                                     useCenter = false,
@@ -139,7 +142,7 @@ fun MealsScreen(
                                 )
                                 drawArc(
                                     brush = Brush.sweepGradient(
-                                        colors = listOf(SunGold, FlameOrange, CoralFlame, SunGold)
+                                        colors = listOf(SkyCyan, RoyalBlue, NavyPrimary, SkyCyan)
                                     ),
                                     startAngle = 150f,
                                     sweepAngle = animatedSweep,
@@ -153,7 +156,7 @@ fun MealsScreen(
                                 Icon(
                                     imageVector = Icons.Filled.LocalFireDepartment,
                                     contentDescription = null,
-                                    tint = CoralFlame,
+                                    tint = RoyalBlue,
                                     modifier = Modifier.size(26.dp)
                                 )
                                 Text(
@@ -176,17 +179,17 @@ fun MealsScreen(
                             CalorieMiniStat(
                                 label = if (remaining >= 0) "Kalan" else "Aşılan",
                                 value = "${abs(remaining)} kcal",
-                                accent = if (remaining >= 0) FlameOrange else CoralFlame
+                                accent = if (remaining >= 0) NavyPrimary else AlertCrimson
                             )
                             CalorieMiniStat(
                                 label = "Öğün Sayısı",
                                 value = "${state.selectedMeals.size}",
-                                accent = SunGoldDeep
+                                accent = SkyCyanDeep
                             )
                             CalorieMiniStat(
                                 label = "Günlük Bütçe",
                                 value = "$targetKcal kcal",
-                                accent = CoralFlame
+                                accent = RoyalBlue
                             )
                         }
 
@@ -194,8 +197,8 @@ fun MealsScreen(
 
                         TactileButton(
                             text = stringResource(R.string.action_add_meal),
-                            containerColor = CoralFlame,
-                            shadowColor = CoralFlameDeep,
+                            containerColor = NavyPrimary,
+                            shadowColor = NavyPrimaryDeep,
                             leadingIcon = {
                                 Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(20.dp))
                             },
@@ -224,14 +227,14 @@ fun MealsScreen(
                         ) {
                             Surface(
                                 shape = CircleShape,
-                                color = CoralFlame.copy(alpha = 0.14f),
+                                color = RoyalBlue.copy(alpha = 0.14f),
                                 modifier = Modifier.size(56.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Filled.Restaurant,
                                         contentDescription = null,
-                                        tint = CoralFlame,
+                                        tint = RoyalBlue,
                                         modifier = Modifier.size(28.dp)
                                     )
                                 }
@@ -242,7 +245,7 @@ fun MealsScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Kahvaltı, öğle, akşam veya ara öğünlerinin içeriğini ve kalorisini yazarak günlük serini ateşle!",
+                                text = "Kahvaltı, öğle, akşam veya ara öğünlerinin içeriğini ve kalorisini yazarak günlük hedefini takip et!",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center
@@ -269,7 +272,7 @@ fun MealsScreen(
                                 Text(
                                     text = "${mealsForType.sumOf { it.calories }} kcal",
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = FlameOrange
+                                    color = RoyalBlue
                                 )
                             }
                         }
@@ -341,12 +344,12 @@ private fun MealItemCard(
                 )
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = SunGold.copy(alpha = 0.22f)
+                    color = SkyCyanSoft
                 ) {
                     Text(
                         text = "${meal.calories} kcal",
                         style = MaterialTheme.typography.labelMedium,
-                        color = FlameOrange,
+                        color = NavyPrimary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
                     )
                 }
@@ -358,7 +361,7 @@ private fun MealItemCard(
                 Icon(
                     imageVector = Icons.Filled.DeleteOutline,
                     contentDescription = stringResource(R.string.cd_delete_meal),
-                    tint = CoralFlame
+                    tint = AlertCrimson
                 )
             }
         }

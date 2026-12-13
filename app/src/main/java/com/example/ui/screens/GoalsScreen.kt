@@ -42,11 +42,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.ui.components.TactileButton
-import com.example.ui.theme.CoralFlame
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.SunGold
-import com.example.ui.theme.SunGoldDeep
-import com.example.ui.theme.EspressoInk
+import com.example.ui.theme.AlertCrimson
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.RoyalBlue
+import com.example.ui.theme.SkyCyan
+import com.example.ui.theme.SkyCyanDeep
 import com.example.viewmodel.TrackerUiState
 import java.util.Locale
 
@@ -113,7 +113,7 @@ fun GoalsScreen(
                     Text(
                         text = "Hedef kilonu, süreni ve günlük kalori/adım planını istediğin zaman güncelle",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = FlameOrange
+                        color = RoyalBlue
                     )
                 }
             }
@@ -123,7 +123,7 @@ fun GoalsScreen(
                 Card(
                     shape = RoundedCornerShape(26.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.5.dp, FlameOrange.copy(alpha = 0.35f))
+                    border = BorderStroke(1.5.dp, RoyalBlue.copy(alpha = 0.25f))
                 ) {
                     Column(
                         modifier = Modifier.padding(18.dp),
@@ -215,7 +215,7 @@ fun GoalsScreen(
                         if (!validationError.isNullOrBlank()) {
                             Text(
                                 text = validationError.orEmpty(),
-                                color = CoralFlame,
+                                color = AlertCrimson,
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -268,7 +268,7 @@ fun GoalsScreen(
                             Icon(
                                 imageVector = Icons.Filled.Sensors,
                                 contentDescription = null,
-                                tint = FlameOrange,
+                                tint = RoyalBlue,
                                 modifier = Modifier.size(24.dp)
                             )
                             Column(modifier = Modifier.weight(1f)) {
@@ -287,9 +287,9 @@ fun GoalsScreen(
                         if (hasHardwareSensor && !hasSensorPermission) {
                             TactileButton(
                                 text = stringResource(R.string.action_enable_sensor),
-                                containerColor = SunGold,
-                                shadowColor = SunGoldDeep,
-                                contentColor = EspressoInk,
+                                containerColor = SkyCyan,
+                                shadowColor = SkyCyanDeep,
+                                contentColor = androidx.compose.ui.graphics.Color.White,
                                 onClick = onRequestSensorPermission,
                                 modifier = Modifier.fillMaxWidth()
                             )
@@ -316,13 +316,13 @@ fun GoalsScreen(
                             Icon(
                                 imageVector = Icons.Filled.AccountCircle,
                                 contentDescription = null,
-                                tint = CoralFlame,
+                                tint = NavyPrimary,
                                 modifier = Modifier.size(32.dp)
                             )
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Google Bulut Yedekleme", style = MaterialTheme.typography.titleMedium)
+                                Text("Hesap & Yedekleme", style = MaterialTheme.typography.titleMedium)
                                 Text(
-                                    text = userEmail ?: "Oturum açık",
+                                    text = userEmail ?: "Cihazda yerel oturum aktif",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -331,7 +331,7 @@ fun GoalsScreen(
                         OutlinedButton(
                             onClick = onSignOut,
                             shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, CoralFlame),
+                            border = BorderStroke(1.dp, AlertCrimson),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("sign_out_button")
@@ -339,13 +339,13 @@ fun GoalsScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Logout,
                                 contentDescription = null,
-                                tint = CoralFlame,
+                                tint = AlertCrimson,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(Modifier.size(8.dp))
                             Text(
                                 text = stringResource(R.string.action_sign_out),
-                                color = CoralFlame,
+                                color = AlertCrimson,
                                 fontWeight = FontWeight.Bold
                             )
                         }

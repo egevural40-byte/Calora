@@ -65,15 +65,17 @@ import com.example.data.DateKeys
 import com.example.data.DayChainItem
 import com.example.ui.components.FlameStreakPill
 import com.example.ui.components.XpPill
-import com.example.ui.theme.CoralFlame
-import com.example.ui.theme.CoralFlameDeep
-import com.example.ui.theme.EspressoInk
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.FlameOrangeDeep
-import com.example.ui.theme.FlameOrangeSoft
-import com.example.ui.theme.SunGold
-import com.example.ui.theme.SunGoldDeep
-import com.example.ui.theme.SunGoldSoft
+import com.example.ui.theme.IceOutline
+import com.example.ui.theme.NavyInk
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.NavyPrimaryDeep
+import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.RoyalBlue
+import com.example.ui.theme.RoyalBlueDeep
+import com.example.ui.theme.RoyalBlueSoft
+import com.example.ui.theme.SkyCyan
+import com.example.ui.theme.SkyCyanDeep
+import com.example.ui.theme.SkyCyanSoft
 import com.example.viewmodel.TrackerUiState
 import java.util.Locale
 import kotlin.math.abs
@@ -123,7 +125,7 @@ fun TodayScreen(
                             Text(
                                 text = "Hedefe ${state.remainingGoalDays} gün • BKİ ${String.format(Locale.US, "%.1f", state.currentBmi)}",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = FlameOrange
+                                color = RoyalBlue
                             )
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -160,7 +162,7 @@ fun TodayScreen(
                         value = "${state.consumedCalories}",
                         subtitle = "/ ${state.caloriePlan.dailyTargetKcal} kcal",
                         progress = (state.consumedCalories.toFloat() / state.caloriePlan.dailyTargetKcal.coerceAtLeast(1)).coerceIn(0f, 1f),
-                        accent = CoralFlame,
+                        accent = RoyalBlue,
                         onClick = onOpenMealSheet,
                         modifier = Modifier
                             .weight(1f)
@@ -172,7 +174,7 @@ fun TodayScreen(
                         subtitle = if (abs(kgToGoal) < 0.1) "Hedeftesin!"
                         else "${String.format(Locale.US, "%.1f", abs(kgToGoal))} kg kaldı",
                         progress = if (state.missionProgress.weightDone) 1f else 0.25f,
-                        accent = FlameOrange,
+                        accent = NavyPrimary,
                         onClick = onOpenWeightSheet,
                         modifier = Modifier
                             .weight(1f)
@@ -183,7 +185,7 @@ fun TodayScreen(
                         value = "$todaySteps",
                         subtitle = "/ $stepGoal",
                         progress = (todaySteps.toFloat() / stepGoal).coerceIn(0f, 1f),
-                        accent = SunGoldDeep,
+                        accent = SkyCyanDeep,
                         onClick = onOpenStepsSheet,
                         modifier = Modifier
                             .weight(1f)
@@ -223,12 +225,12 @@ fun TodayScreen(
                             }
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = if (state.missionProgress.completedCount == 4) SunGold else FlameOrangeSoft
+                                color = if (state.missionProgress.completedCount == 4) SkyCyanSoft else NavyPrimarySoft
                             ) {
                                 Text(
-                                    text = if (state.missionProgress.completedCount == 4) "TAM ALEV!" else "GÖREV YOLU",
+                                    text = if (state.missionProgress.completedCount == 4) "TAM SERİ!" else "GÖREV YOLU",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = if (state.missionProgress.completedCount == 4) EspressoInk else FlameOrangeDeep,
+                                    color = if (state.missionProgress.completedCount == 4) SkyCyanDeep else NavyPrimary,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )
@@ -247,8 +249,8 @@ fun TodayScreen(
                             else "Bugünkü kilonu gir (+25 XP)",
                             icon = Icons.Filled.Scale,
                             completed = state.missionProgress.weightDone,
-                            accent = FlameOrange,
-                            shadowAccent = FlameOrangeDeep,
+                            accent = NavyPrimary,
+                            shadowAccent = NavyPrimaryDeep,
                             onClick = onOpenWeightSheet,
                             tag = "mission_weight_node"
                         )
@@ -268,8 +270,8 @@ fun TodayScreen(
                             else "Öğün içeriğini ve kalorisini yaz (+25 XP)",
                             icon = Icons.Filled.Restaurant,
                             completed = state.missionProgress.mealsDone,
-                            accent = CoralFlame,
-                            shadowAccent = CoralFlameDeep,
+                            accent = RoyalBlue,
+                            shadowAccent = RoyalBlueDeep,
                             onClick = onOpenMealSheet,
                             tag = "mission_meals_node"
                         )
@@ -291,8 +293,8 @@ fun TodayScreen(
                             } else "Bugün spor yaptın mı? (+30 XP)",
                             icon = Icons.Filled.FitnessCenter,
                             completed = state.missionProgress.workoutDone,
-                            accent = FlameOrange,
-                            shadowAccent = FlameOrangeDeep,
+                            accent = NavyPrimary,
+                            shadowAccent = NavyPrimaryDeep,
                             onClick = onOpenWorkoutSheet,
                             tag = "mission_workout_node"
                         )
@@ -312,8 +314,8 @@ fun TodayScreen(
                             else "$todaySteps / $stepGoal adım • Sensör & manuel",
                             icon = Icons.AutoMirrored.Filled.DirectionsWalk,
                             completed = state.missionProgress.stepsDone,
-                            accent = SunGold,
-                            shadowAccent = SunGoldDeep,
+                            accent = SkyCyan,
+                            shadowAccent = SkyCyanDeep,
                             onClick = onOpenStepsSheet,
                             tag = "mission_steps_node"
                         )
@@ -338,7 +340,7 @@ fun TodayScreen(
                         Icon(
                             imageVector = Icons.Filled.Sensors,
                             contentDescription = null,
-                            tint = if (sensorActive) FlameOrange else MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = if (sensorActive) RoyalBlue else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
@@ -386,7 +388,7 @@ private fun StreakChainStrip(
                 for (i in 0 until count - 1) {
                     val bothLit = days[i].hasStreakActivity && days[i + 1].hasStreakActivity
                     drawLine(
-                        color = if (bothLit) FlameOrange else Color(0xFFE7CFC0),
+                        color = if (bothLit) RoyalBlue else IceOutline,
                         start = Offset(i * stepX, size.height / 2f),
                         end = Offset((i + 1) * stepX, size.height / 2f),
                         strokeWidth = if (bothLit) 5.dp.toPx() else 3.dp.toPx(),
@@ -412,18 +414,18 @@ private fun StreakChainStrip(
                         Text(
                             text = day.shortDayLabel,
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (day.isSelected) FlameOrange else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (day.isSelected) NavyPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = if (day.isSelected) FontWeight.Bold else FontWeight.Medium
                         )
                         val bg = when {
-                            day.isFullFireDay -> SunGold
-                            day.hasStreakActivity -> FlameOrange
-                            day.isSelected -> FlameOrangeSoft
+                            day.isFullFireDay -> SkyCyan
+                            day.hasStreakActivity -> NavyPrimary
+                            day.isSelected -> NavyPrimarySoft
                             else -> MaterialTheme.colorScheme.surfaceVariant
                         }
                         val border = when {
-                            day.isSelected -> BorderStroke(2.5.dp, CoralFlame)
-                            day.hasStreakActivity -> BorderStroke(1.5.dp, FlameOrangeDeep)
+                            day.isSelected -> BorderStroke(2.5.dp, RoyalBlue)
+                            day.hasStreakActivity -> BorderStroke(1.5.dp, NavyPrimaryDeep)
                             else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                         }
                         Surface(
@@ -437,7 +439,7 @@ private fun StreakChainStrip(
                                     Icon(
                                         imageVector = Icons.Filled.Star,
                                         contentDescription = null,
-                                        tint = EspressoInk,
+                                        tint = Color.White,
                                         modifier = Modifier.size(18.dp)
                                     )
                                 } else if (day.hasStreakActivity) {
@@ -451,7 +453,7 @@ private fun StreakChainStrip(
                                     Text(
                                         text = day.dayNumber,
                                         style = MaterialTheme.typography.labelMedium,
-                                        color = if (day.isSelected) FlameOrangeDeep else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        color = if (day.isSelected) NavyPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                                         fontWeight = FontWeight.Bold
                                     )
                                 }
@@ -479,7 +481,7 @@ private fun MascotMotivationCard(
     Card(
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        border = BorderStroke(1.5.dp, SunGold.copy(alpha = 0.7f))
+        border = BorderStroke(1.5.dp, RoyalBlue.copy(alpha = 0.28f))
     ) {
         Row(
             modifier = Modifier
@@ -487,8 +489,8 @@ private fun MascotMotivationCard(
                 .background(
                     Brush.horizontalGradient(
                         listOf(
-                            FlameOrange.copy(alpha = 0.14f),
-                            SunGold.copy(alpha = 0.22f)
+                            Color.White,
+                            NavyPrimarySoft.copy(alpha = 0.72f)
                         )
                     )
                 )
@@ -499,7 +501,7 @@ private fun MascotMotivationCard(
             Surface(
                 shape = CircleShape,
                 color = Color.White,
-                border = BorderStroke(2.dp, FlameOrange),
+                border = BorderStroke(2.dp, RoyalBlue),
                 modifier = Modifier.size(72.dp)
             ) {
                 Image(
@@ -518,7 +520,7 @@ private fun MascotMotivationCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    color = FlameOrangeDeep,
+                    color = NavyPrimary,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
@@ -603,9 +605,9 @@ private fun MissionPathNodeRow(
     onClick: () -> Unit,
     tag: String
 ) {
-    val nodeBg = if (completed) SunGold else accent
-    val nodeShadow = if (completed) SunGoldDeep else shadowAccent
-    val iconTint = if (completed) EspressoInk else Color.White
+    val nodeBg = if (completed) SkyCyan else accent
+    val nodeShadow = if (completed) SkyCyanDeep else shadowAccent
+    val iconTint = Color.White
 
     Row(
         modifier = Modifier
@@ -633,7 +635,7 @@ private fun MissionPathNodeRow(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (completed) SunGoldDeep else MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (completed) SkyCyanDeep else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -650,7 +652,7 @@ private fun MissionPathNodeRow(
             Surface(
                 shape = CircleShape,
                 color = nodeBg,
-                border = BorderStroke(3.dp, if (completed) Color.White else SunGoldSoft),
+                border = BorderStroke(3.dp, if (completed) Color.White else RoyalBlueSoft),
                 modifier = Modifier
                     .size(72.dp)
                     .align(Alignment.TopCenter)
@@ -667,7 +669,7 @@ private fun MissionPathNodeRow(
             if (completed) {
                 Surface(
                     shape = CircleShape,
-                    color = FlameOrange,
+                    color = NavyPrimary,
                     border = BorderStroke(1.5.dp, Color.White),
                     modifier = Modifier
                         .size(24.dp)
@@ -678,7 +680,7 @@ private fun MissionPathNodeRow(
                         Icon(
                             imageVector = Icons.Filled.Star,
                             contentDescription = null,
-                            tint = SunGold,
+                            tint = Color.White,
                             modifier = Modifier.size(14.dp)
                         )
                     }
@@ -701,7 +703,7 @@ private fun MissionPathNodeRow(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (completed) SunGoldDeep else MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (completed) SkyCyanDeep else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -731,7 +733,7 @@ private fun PathConnectorCurve(
         }
         drawPath(
             path = path,
-            color = if (isLit) SunGold else Color(0xFFECD5C5),
+            color = if (isLit) SkyCyan else IceOutline,
             style = Stroke(width = if (isLit) 7.dp.toPx() else 5.dp.toPx(), cap = StrokeCap.Round)
         )
     }

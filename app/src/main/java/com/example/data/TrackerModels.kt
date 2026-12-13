@@ -18,7 +18,7 @@ enum class MealType(val labelTr: String, val emojiTag: String) {
     BREAKFAST("Kahvaltı", "Sabah Enerjisi"),
     LUNCH("Öğle Yemeği", "Gün Ortası"),
     DINNER("Akşam Yemeği", "Hafif Final"),
-    SNACK("Ara Öğün", "Kıvılcım Atıştırma");
+    SNACK("Ara Öğün", "Hafif Atıştırma");
 
     companion object {
         fun fromRaw(raw: String?): MealType =
@@ -283,8 +283,8 @@ object HealthMetricsCalculator {
     ): Pair<String, String> {
         val greeting = if (name.isNotBlank()) name.trim().split(" ").first() else "Şampiyon"
         return when (missionProgress.completedCount) {
-            4 -> "Alev Alev Yanıyorsun, $greeting!" to
-                "Bugünün 4 görevini de harika tamamladın! ${streakDays.coerceAtLeast(1)} günlük serin parlıyor!"
+            4 -> "Harikasın, $greeting!" to
+                "Bugünün 4 görevini de başarıyla tamamladın! ${streakDays.coerceAtLeast(1)} günlük serin parlıyor!"
             3 -> {
                 val missing = when {
                     !missionProgress.weightDone -> "güncel kilonu kaydetmek"
@@ -293,16 +293,16 @@ object HealthMetricsCalculator {
                     else -> "adım hedefini tamamlamak"
                 }
                 "Zirveye Tek Adım Kaldı!" to
-                    "Harika gidiyorsun $greeting! Konfetiyi patlatmak için sadece $missing kaldı."
+                    "Süper gidiyorsun $greeting! Günü 4/4 tamamlamak için sadece $missing kaldı."
             }
             2 -> "Serin Güvende, Ritmi Artır!" to
-                "Bugünkü seriyi kaptın! Kalan 2 görevi de tamamla, tam alev ödülünü al."
-            1 -> "Kıvılcım Çaktı, Devam Et!" to
-                "Süper başlangıç $greeting! Bir görev daha tamamla ve bugünün alevli serisini kilitle."
+                "Bugünkü seriyi kaptın! Kalan 2 görevi de tamamla, tam gün ödülünü al."
+            1 -> "Harika Başlangıç, Devam Et!" to
+                "Güzel gidiyorsun $greeting! Bir görev daha tamamla ve bugünün serisini kilitle."
             else -> {
-                val stepHint = if (steps > 0) "Şimdiden $steps adım attın ($stepGoal hedefi)!" else "İlk göreve dokunarak günü ateşle!"
+                val stepHint = if (steps > 0) "Şimdiden $steps adım attın ($stepGoal hedefi)!" else "İlk göreve dokunarak günü başlat!"
                 "Hadi Başlayalım, $greeting!" to
-                    "$stepHint Bugünkü hedefin $targetKcal kcal, Kıvılcım yanında!"
+                    "$stepHint Bugünkü hedefin $targetKcal kcal, Calora yanında!"
             }
         }
     }

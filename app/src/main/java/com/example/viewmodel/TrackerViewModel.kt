@@ -12,7 +12,7 @@ import com.example.data.HealthMetricsCalculator
 import com.example.data.MealEntry
 import com.example.data.MealType
 import com.example.data.MissionProgress
-import com.example.data.TrackerRepository
+import com.example.data.TrackerDataSource
 import com.example.data.UserProfile
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
@@ -61,7 +61,7 @@ sealed interface ConfettiEvent {
 }
 
 class TrackerViewModel(
-    private val repository: TrackerRepository,
+    private val repository: TrackerDataSource,
     private val currentUserId: String,
     val defaultDisplayName: String
 ) : ViewModel() {

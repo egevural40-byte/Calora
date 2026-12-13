@@ -48,13 +48,16 @@ import com.example.R
 import com.example.data.MealEntry
 import com.example.data.MealType
 import com.example.ui.components.TactileButton
-import com.example.ui.theme.CoralFlame
-import com.example.ui.theme.CoralFlameDeep
-import com.example.ui.theme.EspressoInk
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.FlameOrangeSoft
-import com.example.ui.theme.SunGold
-import com.example.ui.theme.SunGoldDeep
+import com.example.ui.theme.AlertCrimson
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.NavyPrimaryDeep
+import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.RoyalBlue
+import com.example.ui.theme.RoyalBlueDeep
+import com.example.ui.theme.RoyalBlueSoft
+import com.example.ui.theme.SkyCyan
+import com.example.ui.theme.SkyCyanDeep
+import com.example.ui.theme.SkyCyanSoft
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,7 +92,7 @@ fun WeightLogSheet(
             Text(
                 text = "$dateLabel • Hedef kilon: ${String.format(Locale.US, "%.1f", targetWeightKg)} kg",
                 style = MaterialTheme.typography.bodyMedium,
-                color = FlameOrange
+                color = RoyalBlue
             )
 
             OutlinedTextField(
@@ -125,7 +128,7 @@ fun WeightLogSheet(
             }
 
             if (!errorText.isNullOrBlank()) {
-                Text(errorText.orEmpty(), color = CoralFlame, style = MaterialTheme.typography.bodySmall)
+                Text(errorText.orEmpty(), color = AlertCrimson, style = MaterialTheme.typography.bodySmall)
             }
 
             TactileButton(
@@ -181,7 +184,7 @@ fun MealEditorSheet(
             Text(
                 text = dateLabel,
                 style = MaterialTheme.typography.bodyMedium,
-                color = CoralFlame
+                color = RoyalBlue
             )
 
             FlowRow(
@@ -194,8 +197,8 @@ fun MealEditorSheet(
                         onClick = { selectedType = type },
                         label = { Text(type.labelTr) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = CoralFlame.copy(alpha = 0.16f),
-                            selectedLabelColor = CoralFlameDeep
+                            selectedContainerColor = RoyalBlueSoft,
+                            selectedLabelColor = RoyalBlueDeep
                         )
                     )
                 }
@@ -241,13 +244,13 @@ fun MealEditorSheet(
             }
 
             if (!errorText.isNullOrBlank()) {
-                Text(errorText.orEmpty(), color = CoralFlame, style = MaterialTheme.typography.bodySmall)
+                Text(errorText.orEmpty(), color = AlertCrimson, style = MaterialTheme.typography.bodySmall)
             }
 
             TactileButton(
                 text = if (editingMeal == null) "Öğünü Kaydet (+25 XP)" else "Değişiklikleri Kaydet",
-                containerColor = CoralFlame,
-                shadowColor = CoralFlameDeep,
+                containerColor = RoyalBlue,
+                shadowColor = RoyalBlueDeep,
                 onClick = {
                     val cal = caloriesText.toIntOrNull()
                     when {
@@ -300,9 +303,9 @@ fun WorkoutLogSheet(
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "$dateLabel • Hareketini seç ve alevini yak!",
+                text = "$dateLabel • Hareketini seç ve günlük serini güçlendir!",
                 style = MaterialTheme.typography.bodyMedium,
-                color = FlameOrange
+                color = RoyalBlue
             )
 
             Text("Spor Türü", style = MaterialTheme.typography.titleSmall)
@@ -316,8 +319,8 @@ fun WorkoutLogSheet(
                         onClick = { selectedType = preset },
                         label = { Text(preset) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = FlameOrangeSoft,
-                            selectedLabelColor = FlameOrange
+                            selectedContainerColor = NavyPrimarySoft,
+                            selectedLabelColor = NavyPrimary
                         )
                     )
                 }
@@ -334,8 +337,8 @@ fun WorkoutLogSheet(
                         onClick = { selectedMinutes = mins },
                         label = { Text("${mins}dk") },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = SunGold.copy(alpha = 0.28f),
-                            selectedLabelColor = EspressoInk
+                            selectedContainerColor = SkyCyanSoft,
+                            selectedLabelColor = SkyCyanDeep
                         )
                     )
                 }
@@ -343,9 +346,9 @@ fun WorkoutLogSheet(
 
             TactileButton(
                 text = if (currentlyCompleted) "Sporu Güncelle" else stringResource(R.string.action_workout_done) + " (+30 XP)",
-                containerColor = if (currentlyCompleted) SunGold else FlameOrange,
-                shadowColor = if (currentlyCompleted) SunGoldDeep else CoralFlameDeep,
-                contentColor = if (currentlyCompleted) EspressoInk else Color.White,
+                containerColor = if (currentlyCompleted) SkyCyan else NavyPrimary,
+                shadowColor = if (currentlyCompleted) SkyCyanDeep else NavyPrimaryDeep,
+                contentColor = Color.White,
                 leadingIcon = {
                     Icon(
                         imageVector = if (currentlyCompleted) Icons.Filled.CheckCircle else Icons.Filled.FitnessCenter,
@@ -371,7 +374,7 @@ fun WorkoutLogSheet(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("Spor İşaretini Kaldır", color = CoralFlame)
+                    Text("Spor İşaretini Kaldır", color = AlertCrimson)
                 }
             }
             Spacer(Modifier.height(18.dp))
@@ -421,7 +424,7 @@ fun StepsControlSheet(
                     Text(
                         text = "Hedef: $stepGoal adım • Sensör: $sensorSteps",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = FlameOrange
+                        color = RoyalBlue
                     )
                 }
             }
@@ -429,8 +432,8 @@ fun StepsControlSheet(
             // Sensor status banner
             Surface(
                 shape = RoundedCornerShape(18.dp),
-                color = if (sensorActive) SunGold.copy(alpha = 0.2f) else FlameOrangeSoft,
-                border = BorderStroke(1.dp, if (sensorActive) SunGoldDeep else FlameOrange)
+                color = if (sensorActive) SkyCyanSoft else NavyPrimarySoft,
+                border = BorderStroke(1.dp, if (sensorActive) SkyCyanDeep else NavyPrimary)
             ) {
                 Row(
                     modifier = Modifier
@@ -442,7 +445,7 @@ fun StepsControlSheet(
                     Icon(
                         imageVector = Icons.Filled.Sensors,
                         contentDescription = null,
-                        tint = FlameOrange,
+                        tint = NavyPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                     Column(modifier = Modifier.weight(1f)) {
@@ -467,9 +470,9 @@ fun StepsControlSheet(
             if (hasHardwareSensor && !hasPermission) {
                 TactileButton(
                     text = stringResource(R.string.action_enable_sensor),
-                    containerColor = SunGold,
-                    shadowColor = SunGoldDeep,
-                    contentColor = EspressoInk,
+                    containerColor = SkyCyan,
+                    shadowColor = SkyCyanDeep,
+                    contentColor = Color.White,
                     onClick = onRequestPermission,
                     modifier = Modifier
                         .fillMaxWidth()

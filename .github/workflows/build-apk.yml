@@ -1,0 +1,93 @@
+name: Build & Publish Calora APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore Firebase google-services.json if configured
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "Restored app/google-services.json from secret."
+          else
+            echo "GOOGLE_SERVICES_JSON secret not set; building without google-services.json."
+          fi
+
+      - name: Generate debug keystore for APK signing
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Calora Debug,O=Calora,C=TR"
+          fi
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest
+
+      - name: Build Calora APK
+        run: ./gradlew assembleDebug
+
+      - name: Prepare APK asset
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Calora-v1.0.0.apk
+          ls -lh Calora-v1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Calora-APK
+          path: Calora-v1.0.0.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Calora v1.0.0
+          make_latest: true
+          files: Calora-v1.0.0.apk
+          body: |
+            ### Calora v1.0.0 (Ücretsiz Android APK)
+
+            - **Yeni isim & kimlik:** Calora
+            - **Ferah Tema:** Beyaz ağırlıklı, açık & koyu lacivert motivasyonlu tasarım
+            - **Ana Ekran Widget'ı:** Cal AI tarzı dairesel ilerleme halkalı günlük kalori ve kalan kalori widget'ı
+
+            #### Telefona Kurulum
+            1. Aşağıdaki **`Calora-v1.0.0.apk`** dosyasına dokunup indirin.
+            2. İnen APK dosyasını açın ve gerekirse *"Bilinmeyen uygulamalara izin ver"* seçeneğini onaylayıp **Yükle**'ye basın.
+            3. Ana ekrana basılı tutup **Widget'lar > Calora Kalori** kartını ana ekranınıza ekleyin.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,9 +1,12 @@
 package com.example
 
 import android.Manifest
+import android.content.Context
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -68,6 +71,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.auth.authStateFlow
 import com.example.auth.signOutUser
 import com.example.data.DateKeys
+import com.example.data.LocalTrackerRepository
 import com.example.data.MealEntry
 import com.example.data.StepSensorManager
 import com.example.data.TrackerRepository
@@ -84,23 +88,31 @@ import com.example.ui.screens.StepsControlSheet
 import com.example.ui.screens.TodayScreen
 import com.example.ui.screens.WeightLogSheet
 import com.example.ui.screens.WorkoutLogSheet
-import com.example.ui.theme.AlevAdimTheme
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.FlameOrangeSoft
+import com.example.ui.theme.CaloraTheme
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.RoyalBlue
 import com.example.viewmodel.ConfettiEvent
 import com.example.viewmodel.TrackerUiState
 import com.example.viewmodel.TrackerViewModel
+import com.example.widget.CaloraCalorieWidgetProvider
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
 
+private const val APP_PREFS_NAME = "calora_app_prefs"
+private const val KEY_LOCAL_MODE = "local_mode_enabled"
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        )
         setContent {
-            AlevAdimTheme {
-                AlevAdimRoot()
+            CaloraTheme {
+                CaloraRoot()
             }
         }
     }
@@ -119,21 +131,56 @@ private enum class AppTab(
 }
 
 @Composable
-private fun AlevAdimRoot() {
+private fun CaloraRoot() {
+    val context = LocalContext.current
+    val appPrefs = remember(context) {
+        context.applicationContext.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE)
+    }
+    var localModeEnabled by remember {
+        mutableStateOf(appPrefs.getBoolean(KEY_LOCAL_MODE, false))
+    }
+
     val auth = Firebase.auth
     val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
     val user = currentUser
 
-    if (user == null) {
-        AuthScreen(onAuthSuccess = {})
-    } else {
-        key(user.uid) {
+    if (user != null) {
+        key("firebase_${user.uid}") {
             AuthenticatedTrackerHost(
                 currentUserId = user.uid,
                 userDisplayName = user.displayName.orEmpty(),
-                userEmail = user.email
+                userEmail = user.email,
+                useLocalStorage = false,
+                onExitLocalMode = {
+                    appPrefs.edit().putBoolean(KEY_LOCAL_MODE, false).apply()
+                    localModeEnabled = false
+                }
             )
         }
+    } else if (localModeEnabled) {
+        key("local_user") {
+            AuthenticatedTrackerHost(
+                currentUserId = "local_user",
+                userDisplayName = "",
+                userEmail = null,
+                useLocalStorage = true,
+                onExitLocalMode = {
+                    appPrefs.edit().putBoolean(KEY_LOCAL_MODE, false).apply()
+                    localModeEnabled = false
+                }
+            )
+        }
+    } else {
+        AuthScreen(
+            onAuthSuccess = {
+                appPrefs.edit().putBoolean(KEY_LOCAL_MODE, false).apply()
+                localModeEnabled = false
+            },
+            onContinueLocally = {
+                appPrefs.edit().putBoolean(KEY_LOCAL_MODE, true).apply()
+                localModeEnabled = true
+            }
+        )
     }
 }
 
@@ -141,7 +188,9 @@ private fun AlevAdimRoot() {
 private fun AuthenticatedTrackerHost(
     currentUserId: String,
     userDisplayName: String,
-    userEmail: String?
+    userEmail: String?,
+    useLocalStorage: Boolean,
+    onExitLocalMode: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -149,14 +198,19 @@ private fun AuthenticatedTrackerHost(
     val stepSensorManager = remember(context) { StepSensorManager(context) }
 
     val viewModel: TrackerViewModel = viewModel(
-        key = currentUserId,
+        key = "${if (useLocalStorage) "local" else "cloud"}_$currentUserId",
         factory = viewModelFactory {
             initializer {
                 val app = checkNotNull(this[APPLICATION_KEY])
-                val databaseId = app.getString(R.string.firestore_database_id)
-                val db = FirebaseFirestore.getInstance(databaseId)
+                val dataSource = if (useLocalStorage) {
+                    LocalTrackerRepository(app)
+                } else {
+                    val databaseId = app.getString(R.string.firestore_database_id)
+                    val db = FirebaseFirestore.getInstance(databaseId)
+                    TrackerRepository(db)
+                }
                 TrackerViewModel(
-                    repository = TrackerRepository(db),
+                    repository = dataSource,
                     currentUserId = currentUserId,
                     defaultDisplayName = userDisplayName
                 )
@@ -234,10 +288,10 @@ private fun AuthenticatedTrackerHost(
         TrackerUiState.Loading -> {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(color = FlameOrange, modifier = Modifier.size(44.dp))
+                    CircularProgressIndicator(color = RoyalBlue, modifier = Modifier.size(44.dp))
                     Spacer(Modifier.height(14.dp))
                     Text(
-                        text = "Serin yükleniyor…",
+                        text = "Verilerin yükleniyor…",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -256,7 +310,7 @@ private fun AuthenticatedTrackerHost(
                     Text(
                         text = "Bağlantı Sorunu",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = FlameOrange
+                        color = NavyPrimary
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
@@ -267,13 +321,31 @@ private fun AuthenticatedTrackerHost(
                     Spacer(Modifier.height(20.dp))
                     TactileButton(
                         text = stringResource(R.string.action_sign_out),
-                        onClick = { signOutUser(credentialManager, scope) }
+                        onClick = {
+                            onExitLocalMode()
+                            signOutUser(credentialManager, scope)
+                        }
                     )
                 }
             }
         }
 
         is TrackerUiState.Ready -> {
+            // Keep the home screen calorie widget synchronized with today's calories & daily target.
+            val todayKey = DateKeys.todayKey()
+            val todayConsumed = state.allMeals
+                .filter { it.dateKey == todayKey }
+                .sumOf { it.calories }
+                .toInt()
+            val dailyTarget = state.caloriePlan.dailyTargetKcal
+            LaunchedEffect(todayConsumed, dailyTarget) {
+                CaloraCalorieWidgetProvider.saveAndUpdate(
+                    context = context.applicationContext,
+                    consumedCalories = todayConsumed,
+                    targetCalories = dailyTarget
+                )
+            }
+
             if (state.profile == null || !state.profile.onboardingCompleted) {
                 OnboardingScreen(
                     defaultDisplayName = userDisplayName,
@@ -329,9 +401,9 @@ private fun AuthenticatedTrackerHost(
                                                 },
                                                 label = { Text(stringResource(tab.titleRes)) },
                                                 colors = NavigationBarItemDefaults.colors(
-                                                    selectedIconColor = FlameOrange,
-                                                    selectedTextColor = FlameOrange,
-                                                    indicatorColor = FlameOrangeSoft
+                                                    selectedIconColor = NavyPrimary,
+                                                    selectedTextColor = NavyPrimary,
+                                                    indicatorColor = NavyPrimarySoft
                                                 ),
                                                 modifier = Modifier.testTag(tab.tag)
                                             )
@@ -361,9 +433,9 @@ private fun AuthenticatedTrackerHost(
                                                 },
                                                 label = { Text(stringResource(tab.titleRes)) },
                                                 colors = NavigationRailItemDefaults.colors(
-                                                    selectedIconColor = FlameOrange,
-                                                    selectedTextColor = FlameOrange,
-                                                    indicatorColor = FlameOrangeSoft
+                                                    selectedIconColor = NavyPrimary,
+                                                    selectedTextColor = NavyPrimary,
+                                                    indicatorColor = NavyPrimarySoft
                                                 ),
                                                 modifier = Modifier.testTag(tab.tag)
                                             )
@@ -423,6 +495,7 @@ private fun AuthenticatedTrackerHost(
                                             },
                                             onSignOut = {
                                                 stepSensorManager.stop()
+                                                onExitLocalMode()
                                                 signOutUser(credentialManager, scope)
                                             }
                                         )

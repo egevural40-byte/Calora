@@ -18,10 +18,64 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
+interface TrackerDataSource {
+    fun observeProfile(userId: String): Flow<UserProfile?>
+    fun observeDailyLogs(userId: String): Flow<List<DailyLog>>
+    fun observeMeals(userId: String): Flow<List<MealEntry>>
+    override suspend fun saveProfile(
+        userId: String,
+        displayName: String,
+        heightCm: Double,
+        startWeightKg: Double,
+        targetWeightKg: Double,
+        targetDays: Int,
+        goalStartDate: String,
+        dailyStepGoal: Int,
+        customCalorieGoal: Int,
+        existingProfile: UserProfile?
+    ): Result<Unit>
+    override suspend fun saveDailyWeight(
+        userId: String,
+        dateKey: String,
+        weightKg: Double,
+        existingLog: DailyLog?
+    ): Result<Unit>
+    override suspend fun saveDailyWorkout(
+        userId: String,
+        dateKey: String,
+        completed: Boolean,
+        workoutType: String,
+        workoutMinutes: Int,
+        existingLog: DailyLog?
+    ): Result<Unit>
+    override suspend fun saveSteps(
+        userId: String,
+        dateKey: String,
+        sensorSteps: Int,
+        manualStepOffset: Int,
+        existingLog: DailyLog?
+    ): Result<Unit>
+    override suspend fun addMeal(
+        userId: String,
+        dateKey: String,
+        mealType: MealType,
+        contents: String,
+        calories: Int
+    ): Result<Unit>
+    override suspend fun updateMeal(
+        userId: String,
+        mealId: String,
+        mealType: MealType,
+        contents: String,
+        calories: Int
+    ): Result<Unit>
+    suspend fun deleteMeal(userId: String, mealId: String): Result<Unit>
+}
+
 class TrackerRepository(
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth = Firebase.auth
-) {
+) : TrackerDataSource {
     // CRITICAL: Always initialize with custom named database ID from R.string.firestore_database_id
     constructor(context: Context) : this(
         FirebaseFirestore.getInstance(
@@ -38,7 +92,7 @@ class TrackerRepository(
         return uid
     }
 
-    fun observeProfile(userId: String): Flow<UserProfile?> = flow {
+    override fun observeProfile(userId: String): Flow<UserProfile?> = flow {
         val uid = requireUserId(userId)
         val path = "users/$uid/profile/main"
         emitAll(
@@ -68,7 +122,7 @@ class TrackerRepository(
         )
     }
 
-    fun observeDailyLogs(userId: String): Flow<List<DailyLog>> = flow {
+    override fun observeDailyLogs(userId: String): Flow<List<DailyLog>> = flow {
         val uid = requireUserId(userId)
         val path = "users/$uid/daily_logs"
         emitAll(
@@ -94,7 +148,7 @@ class TrackerRepository(
         )
     }
 
-    fun observeMeals(userId: String): Flow<List<MealEntry>> = flow {
+    override fun observeMeals(userId: String): Flow<List<MealEntry>> = flow {
         val uid = requireUserId(userId)
         val path = "users/$uid/meals"
         emitAll(
@@ -120,7 +174,7 @@ class TrackerRepository(
         )
     }
 
-    suspend fun saveProfile(
+    override suspend fun saveProfile(
         userId: String,
         displayName: String,
         heightCm: Double,
@@ -184,7 +238,7 @@ class TrackerRepository(
         }
     }
 
-    suspend fun saveDailyWeight(
+    override suspend fun saveDailyWeight(
         userId: String,
         dateKey: String,
         weightKg: Double,
@@ -226,7 +280,7 @@ class TrackerRepository(
         }
     }
 
-    suspend fun saveDailyWorkout(
+    override suspend fun saveDailyWorkout(
         userId: String,
         dateKey: String,
         completed: Boolean,
@@ -272,7 +326,7 @@ class TrackerRepository(
         }
     }
 
-    suspend fun saveSteps(
+    override suspend fun saveSteps(
         userId: String,
         dateKey: String,
         sensorSteps: Int,
@@ -316,7 +370,7 @@ class TrackerRepository(
         }
     }
 
-    suspend fun addMeal(
+    override suspend fun addMeal(
         userId: String,
         dateKey: String,
         mealType: MealType,
@@ -350,7 +404,7 @@ class TrackerRepository(
         }
     }
 
-    suspend fun updateMeal(
+    override suspend fun updateMeal(
         userId: String,
         mealId: String,
         mealType: MealType,
@@ -382,7 +436,7 @@ class TrackerRepository(
         }
     }
 
-    suspend fun deleteMeal(userId: String, mealId: String): Result<Unit> {
+    override suspend fun deleteMeal(userId: String, mealId: String): Result<Unit> {
         val docPath = "users/$userId/meals/$mealId"
         return try {
             val uid = requireUserId(userId)

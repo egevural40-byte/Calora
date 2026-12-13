@@ -1,8 +1,9 @@
 <resources>
-    <string name="app_name">AlevAdım</string>
-    <string name="tagline">Serini ateşle, hedefine her gün bir adım yaklaş!</string>
-    <string name="auth_title">AlevAdım ile Enerjini Yakala</string>
-    <string name="auth_subtitle">Kilo, öğün kalorisi, spor ve adım hedeflerini bulutta güvenle sakla; konfetili serini hiç bozma!</string>
+    <string name="app_name">Calora</string>
+    <string name="tagline">Hedefine odaklan, her gün bir adım daha yaklaş!</string>
+    <string name="auth_title">Calora ile Hedefine Odaklan</string>
+    <string name="auth_subtitle">Kalori, kilo, spor ve adım hedeflerini tek yerde takip et; günlük serini canlı tut!</string>
+    <string name="auth_local_button">Hemen Başla (Cihazda Sakla)</string>
     <string name="auth_google_button">Google ile Devam Et</string>
     <string name="auth_loading">Giriş yapılıyor…</string>
     <string name="auth_error_missing_config">Google Giriş yapılandırması bulunamadı.</string>
@@ -13,9 +14,9 @@
     <string name="nav_progress">İlerleme</string>
     <string name="nav_goals">Hedefim</string>
 
-    <string name="onboarding_title">Hedef Yolculuğunu Başlat!</string>
+    <string name="onboarding_title">Calora Planını Oluştur!</string>
     <string name="onboarding_subtitle">Boy, mevcut kilo ve hedefini gir; BKİ ve günlük kalori planını senin için hemen çıkaralım.</string>
-    <string name="onboarding_start_button">Seriyi Başlat</string>
+    <string name="onboarding_start_button">Planı Başlat</string>
 
     <string name="field_display_name">Adın</string>
     <string name="field_height_cm">Boy (cm)</string>
@@ -39,12 +40,15 @@
     <string name="action_enable_sensor">Adım Sensörünü Aç</string>
     <string name="action_sign_out">Çıkış Yap</string>
 
-    <string name="celebration_full_day_title">MUHTEŞEM SERİ!</string>
-    <string name="celebration_full_day_subtitle">Bugünün 4 görevini de tamamladın! Kıvılcım seninle gurur duyuyor.</string>
+    <string name="celebration_full_day_title">HARİKA SERİ!</string>
+    <string name="celebration_full_day_subtitle">Bugünün 4 görevini de tamamladın! Calora ile hedefine tam hız ilerliyorsun.</string>
     <string name="celebration_continue">Devam Et</string>
 
-    <string name="cd_mascot_kivilcim">Kıvılcım motivasyon maskotu</string>
-    <string name="cd_mascot_celebrate">Kutlama yapan Kıvılcım maskotu</string>
-    <string name="cd_streak_flame">Alevli seri ikonu</string>
+    <string name="cd_mascot_kivilcim">Calora motivasyon maskotu</string>
+    <string name="cd_mascot_celebrate">Kutlama yapan Calora maskotu</string>
+    <string name="cd_streak_flame">Günlük seri ikonu</string>
     <string name="cd_delete_meal">Öğünü sil</string>
+
+    <string name="widget_name">Calora Kalori</string>
+    <string name="widget_description">Günlük aldığın kaloriyi ve hedefe kalanı ana ekranda takip et</string>
 </resources>

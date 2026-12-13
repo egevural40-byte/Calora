@@ -51,11 +51,12 @@ import com.example.R
 import com.example.data.HealthMetricsCalculator
 import com.example.ui.components.BmiSpectrumBar
 import com.example.ui.components.TactileButton
-import com.example.ui.theme.CoralFlame
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.FlameOrangeSoft
-import com.example.ui.theme.SunGold
-import com.example.ui.theme.SunGoldDeep
+import com.example.ui.theme.AlertCrimson
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.RoyalBlue
+import com.example.ui.theme.SkyCyanDeep
+import com.example.ui.theme.SkyCyanSoft
 import java.util.Locale
 
 @Composable
@@ -100,7 +101,7 @@ fun OnboardingScreen(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        FlameOrange.copy(alpha = 0.12f),
+                        NavyPrimarySoft.copy(alpha = 0.65f),
                         MaterialTheme.colorScheme.background
                     )
                 )
@@ -146,7 +147,7 @@ fun OnboardingScreen(
             Card(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(2.dp, FlameOrange.copy(alpha = 0.35f))
+                border = BorderStroke(2.dp, RoyalBlue.copy(alpha = 0.25f))
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
@@ -166,13 +167,13 @@ fun OnboardingScreen(
                             Text(
                                 text = "${String.format(Locale.US, "%.1f", previewBmi)} • ${previewCategory.labelTr}",
                                 style = MaterialTheme.typography.titleLarge,
-                                color = FlameOrange
+                                color = NavyPrimary
                             )
                         }
                         Surface(
                             shape = RoundedCornerShape(14.dp),
-                            color = SunGold.copy(alpha = 0.22f),
-                            border = BorderStroke(1.dp, SunGoldDeep)
+                            color = SkyCyanSoft,
+                            border = BorderStroke(1.dp, SkyCyanDeep)
                         ) {
                             Column(
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -198,7 +199,7 @@ fun OnboardingScreen(
                         Text(
                             text = "Not: Seçtiğin süre oldukça hızlı bir tempo gerektiriyor; sağlıklı sınır için günlük kalori hedefi dengelendi.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = CoralFlame
+                            color = AlertCrimson
                         )
                     }
                 }
@@ -287,8 +288,8 @@ fun OnboardingScreen(
                                 onClick = { targetDaysText = preset.toString() },
                                 label = { Text("$preset gün") },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = FlameOrangeSoft,
-                                    selectedLabelColor = FlameOrange
+                                    selectedContainerColor = NavyPrimarySoft,
+                                    selectedLabelColor = NavyPrimary
                                 )
                             )
                         }
@@ -311,7 +312,7 @@ fun OnboardingScreen(
                 Text(
                     text = validationError.orEmpty(),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = CoralFlame,
+                    color = AlertCrimson,
                     fontWeight = FontWeight.SemiBold
                 )
             }

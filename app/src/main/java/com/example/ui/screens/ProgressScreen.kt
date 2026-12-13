@@ -51,13 +51,14 @@ import androidx.compose.ui.unit.dp
 import com.example.data.DateKeys
 import com.example.ui.components.BmiSpectrumBar
 import com.example.ui.components.FlameStreakPill
-import com.example.ui.theme.CoralFlame
-import com.example.ui.theme.EspressoInk
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.FlameOrangeDeep
-import com.example.ui.theme.FlameOrangeSoft
-import com.example.ui.theme.SunGold
-import com.example.ui.theme.SunGoldDeep
+import com.example.ui.theme.NavyInk
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.PeriwinkleGlow
+import com.example.ui.theme.RoyalBlue
+import com.example.ui.theme.SkyCyan
+import com.example.ui.theme.SkyCyanDeep
+import com.example.ui.theme.SkyCyanSoft
 import com.example.viewmodel.TrackerUiState
 import java.util.Locale
 import kotlin.math.abs
@@ -107,9 +108,9 @@ fun ProgressScreen(
                             color = MaterialTheme.colorScheme.onBackground
                         )
                         Text(
-                            text = "Kilo çizgin, BKİ endeksin ve alevli serin",
+                            text = "Kilo çizgin, BKİ endeksin ve günlük serin",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = FlameOrange
+                            color = RoyalBlue
                         )
                     }
                     FlameStreakPill(streakDays = state.streakDays)
@@ -126,21 +127,21 @@ fun ProgressScreen(
                         label = "Hedefe Kalan",
                         value = "${state.remainingGoalDays} gün",
                         sub = "${profile?.targetDays ?: 60} günlük plan",
-                        accent = FlameOrange,
+                        accent = NavyPrimary,
                         modifier = Modifier.weight(1f)
                     )
                     ProgressHighlightTile(
                         label = "Hedef Kilo",
                         value = "${String.format(Locale.US, "%.1f", targetWeight)} kg",
                         sub = "${String.format(Locale.US, "%.1f", abs(state.latestWeightKg - targetWeight))} kg fark",
-                        accent = CoralFlame,
+                        accent = RoyalBlue,
                         modifier = Modifier.weight(1f)
                     )
                     ProgressHighlightTile(
                         label = "Değişim",
                         value = "${if (weightDiffFromStart > 0) "+" else ""}${String.format(Locale.US, "%.1f", weightDiffFromStart)} kg",
                         sub = "Başlangıç: ${String.format(Locale.US, "%.1f", startWeight)}",
-                        accent = SunGoldDeep,
+                        accent = SkyCyanDeep,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -151,7 +152,7 @@ fun ProgressScreen(
                 Card(
                     shape = RoundedCornerShape(26.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.5.dp, FlameOrange.copy(alpha = 0.35f))
+                    border = BorderStroke(1.5.dp, RoyalBlue.copy(alpha = 0.25f))
                 ) {
                     Column(
                         modifier = Modifier
@@ -207,7 +208,7 @@ fun ProgressScreen(
                 Card(
                     shape = RoundedCornerShape(26.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.5.dp, SunGold.copy(alpha = 0.65f))
+                    border = BorderStroke(1.5.dp, SkyCyan.copy(alpha = 0.4f))
                 ) {
                     Column(
                         modifier = Modifier
@@ -234,13 +235,13 @@ fun ProgressScreen(
                             }
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = FlameOrangeSoft,
-                                border = BorderStroke(1.dp, FlameOrange)
+                                color = NavyPrimarySoft,
+                                border = BorderStroke(1.dp, RoyalBlue)
                             ) {
                                 Text(
                                     text = "${String.format(Locale.US, "%.1f", state.currentBmi)} • ${state.bmiCategory.labelTr}",
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = FlameOrangeDeep,
+                                    color = NavyPrimary,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )
                             }
@@ -300,7 +301,7 @@ fun ProgressScreen(
                                     Text(
                                         text = if (steps >= 1000) "${steps / 1000}b" else "$steps",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = if (hitGoal) FlameOrange else MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = if (hitGoal) RoyalBlue else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Spacer(Modifier.height(4.dp))
                                     Box(
@@ -309,8 +310,8 @@ fun ProgressScreen(
                                             .widthIn(min = 20.dp, max = 28.dp)
                                             .clip(RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
                                             .background(
-                                                if (hitGoal) Brush.verticalGradient(listOf(SunGold, FlameOrange))
-                                                else Brush.verticalGradient(listOf(FlameOrange.copy(alpha = 0.5f), CoralFlame.copy(alpha = 0.4f)))
+                                                if (hitGoal) Brush.verticalGradient(listOf(SkyCyan, NavyPrimary))
+                                                else Brush.verticalGradient(listOf(PeriwinkleGlow.copy(alpha = 0.65f), RoyalBlue.copy(alpha = 0.45f)))
                                             )
                                     )
                                     Spacer(Modifier.height(6.dp))
@@ -340,7 +341,7 @@ fun ProgressScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(
-                            text = "Alev Rozetlerin",
+                            text = "Başarı Rozetlerin",
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -349,7 +350,7 @@ fun ProgressScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             MilestoneBadge(
-                                title = "İlk Kıvılcım",
+                                title = "İlk Adım",
                                 unlocked = weightPoints.isNotEmpty(),
                                 icon = Icons.Filled.Scale
                             )
@@ -359,7 +360,7 @@ fun ProgressScreen(
                                 icon = Icons.Filled.LocalFireDepartment
                             )
                             MilestoneBadge(
-                                title = "7 Gün Alev",
+                                title = "7 Gün Seri",
                                 unlocked = state.streakDays >= 7,
                                 icon = Icons.Filled.EmojiEvents
                             )
@@ -445,7 +446,7 @@ private fun WeightTrendLineChart(
                 // Dashed target weight line
                 val targetY = yFor(targetWeightKg)
                 drawLine(
-                    color = CoralFlame,
+                    color = SkyCyanDeep,
                     start = Offset(0f, targetY),
                     end = Offset(width, targetY),
                     strokeWidth = 2.dp.toPx(),
@@ -479,22 +480,22 @@ private fun WeightTrendLineChart(
                         path = fillPath,
                         brush = Brush.verticalGradient(
                             colors = listOf(
-                                FlameOrange.copy(alpha = 0.28f),
-                                FlameOrange.copy(alpha = 0.02f)
+                                RoyalBlue.copy(alpha = 0.24f),
+                                RoyalBlue.copy(alpha = 0.02f)
                             )
                         )
                     )
 
                     drawPath(
                         path = linePath,
-                        brush = Brush.horizontalGradient(listOf(SunGold, FlameOrange, CoralFlame)),
+                        brush = Brush.horizontalGradient(listOf(SkyCyan, RoyalBlue, NavyPrimary)),
                         style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
                     )
                 }
 
                 coords.forEach { pt ->
                     drawCircle(color = Color.White, radius = 7.dp.toPx(), center = pt)
-                    drawCircle(color = FlameOrange, radius = 4.5.dp.toPx(), center = pt)
+                    drawCircle(color = NavyPrimary, radius = 4.5.dp.toPx(), center = pt)
                 }
             }
         }
@@ -513,13 +514,13 @@ private fun WeightTrendLineChart(
             Text(
                 text = "Hedef: ${String.format(Locale.US, "%.1f", targetWeightKg)} kg",
                 style = MaterialTheme.typography.labelSmall,
-                color = CoralFlame,
+                color = SkyCyanDeep,
                 fontWeight = FontWeight.Bold
             )
             Text(
                 text = "${DateKeys.formatShortTr(last.first)}: ${String.format(Locale.US, "%.1f", last.second)} kg",
                 style = MaterialTheme.typography.labelSmall,
-                color = FlameOrange,
+                color = NavyPrimary,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -534,8 +535,8 @@ private fun MilestoneBadge(
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = if (unlocked) SunGold.copy(alpha = 0.24f) else MaterialTheme.colorScheme.surfaceVariant,
-        border = BorderStroke(1.5.dp, if (unlocked) SunGoldDeep else MaterialTheme.colorScheme.outline)
+        color = if (unlocked) SkyCyanSoft else MaterialTheme.colorScheme.surfaceVariant,
+        border = BorderStroke(1.5.dp, if (unlocked) SkyCyanDeep else MaterialTheme.colorScheme.outline)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -546,7 +547,7 @@ private fun MilestoneBadge(
                 modifier = Modifier
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(if (unlocked) FlameOrange else MaterialTheme.colorScheme.outline),
+                    .background(if (unlocked) NavyPrimary else MaterialTheme.colorScheme.outline),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -559,7 +560,7 @@ private fun MilestoneBadge(
             Text(
                 text = title,
                 style = MaterialTheme.typography.labelMedium,
-                color = if (unlocked) EspressoInk else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (unlocked) NavyInk else MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = if (unlocked) FontWeight.Bold else FontWeight.Medium
             )
         }

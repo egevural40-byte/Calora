@@ -66,15 +66,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
-import com.example.ui.theme.CoralFlame
-import com.example.ui.theme.CoralFlameDeep
-import com.example.ui.theme.EspressoInk
-import com.example.ui.theme.FlameOrange
-import com.example.ui.theme.FlameOrangeDeep
-import com.example.ui.theme.SkyAzure
-import com.example.ui.theme.SunGold
-import com.example.ui.theme.SunGoldDeep
-import com.example.ui.theme.SunsetMagenta
+import com.example.ui.theme.NavyInk
+import com.example.ui.theme.NavyPrimary
+import com.example.ui.theme.NavyPrimaryDeep
+import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.PeriwinkleGlow
+import com.example.ui.theme.RoyalBlue
+import com.example.ui.theme.RoyalBlueSoft
+import com.example.ui.theme.SkyCyan
+import com.example.ui.theme.SkyCyanDeep
+import com.example.ui.theme.SkyCyanSoft
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -94,7 +95,7 @@ private data class ConfettiParticle(
 )
 
 /**
- * Full-screen vibrant tangerine, coral & gold confetti particle burst (no green!).
+ * Full-screen navy, royal blue, sky cyan & crisp white confetti burst.
  */
 @Composable
 fun ConfettiBurstOverlay(
@@ -108,12 +109,12 @@ fun ConfettiBurstOverlay(
     val progress = remember(triggerKey) { Animatable(0f) }
     val particles = remember(triggerKey) {
         val palette = listOf(
-            FlameOrange,
-            CoralFlame,
-            SunGold,
-            SunsetMagenta,
-            Color(0xFFFFD84D),
-            Color(0xFFFF8C42),
+            NavyPrimary,
+            RoyalBlue,
+            SkyCyan,
+            PeriwinkleGlow,
+            NavyPrimarySoft,
+            Color(0xFF93C5FD),
             Color.White
         )
         val rng = Random(triggerKey * 97 + 13)
@@ -186,9 +187,9 @@ fun ConfettiBurstOverlay(
         ) {
             Surface(
                 shape = RoundedCornerShape(50),
-                color = FlameOrange,
+                color = NavyPrimary,
                 shadowElevation = 10.dp,
-                border = BorderStroke(2.dp, SunGold)
+                border = BorderStroke(2.dp, SkyCyan)
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
@@ -198,7 +199,7 @@ fun ConfettiBurstOverlay(
                     Icon(
                         imageVector = Icons.Filled.Bolt,
                         contentDescription = null,
-                        tint = SunGold,
+                        tint = SkyCyan,
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
@@ -214,7 +215,7 @@ fun ConfettiBurstOverlay(
 }
 
 /**
- * Full-screen Duolingo-style celebration modal when all 4 daily missions are completed.
+ * Full-screen celebration modal when all 4 daily missions are completed.
  */
 @Composable
 fun FullDayCelebrationDialog(
@@ -229,7 +230,7 @@ fun FullDayCelebrationDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(EspressoInk.copy(alpha = 0.72f)),
+                .background(NavyInk.copy(alpha = 0.72f)),
             contentAlignment = Alignment.Center
         ) {
             Card(
@@ -238,7 +239,7 @@ fun FullDayCelebrationDialog(
                     .padding(horizontal = 24.dp),
                 shape = RoundedCornerShape(32.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(3.dp, SunGold)
+                border = BorderStroke(2.5.dp, RoyalBlue)
             ) {
                 Column(
                     modifier = Modifier
@@ -258,7 +259,7 @@ fun FullDayCelebrationDialog(
                     Text(
                         text = stringResource(R.string.celebration_full_day_title),
                         style = MaterialTheme.typography.headlineLarge,
-                        color = FlameOrange,
+                        color = NavyPrimary,
                         textAlign = TextAlign.Center
                     )
                     Spacer(Modifier.height(8.dp))
@@ -297,15 +298,15 @@ fun FullDayCelebrationDialog(
 }
 
 /**
- * Duolingo-inspired 3D tactile push button with solid bottom lip depth and spring animation.
+ * 3D tactile push button with solid bottom lip depth and spring animation.
  */
 @Composable
 fun TactileButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    containerColor: Color = FlameOrange,
-    shadowColor: Color = FlameOrangeDeep,
+    containerColor: Color = NavyPrimary,
+    shadowColor: Color = NavyPrimaryDeep,
     contentColor: Color = Color.White,
     enabled: Boolean = true,
     height: Dp = 54.dp,
@@ -367,8 +368,8 @@ fun FlameStreakPill(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        color = FlameOrange.copy(alpha = 0.14f),
-        border = BorderStroke(1.5.dp, FlameOrange)
+        color = RoyalBlueSoft,
+        border = BorderStroke(1.5.dp, RoyalBlue)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -378,13 +379,13 @@ fun FlameStreakPill(
             Icon(
                 imageVector = Icons.Filled.LocalFireDepartment,
                 contentDescription = stringResource(R.string.cd_streak_flame),
-                tint = FlameOrange,
+                tint = RoyalBlue,
                 modifier = Modifier.size(20.dp)
             )
             Text(
                 text = "$streakDays Gün",
                 style = MaterialTheme.typography.labelLarge,
-                color = FlameOrangeDeep,
+                color = NavyPrimary,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -399,8 +400,8 @@ fun XpPill(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        color = SunGold.copy(alpha = 0.22f),
-        border = BorderStroke(1.5.dp, SunGoldDeep)
+        color = SkyCyanSoft,
+        border = BorderStroke(1.5.dp, SkyCyanDeep)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -410,13 +411,13 @@ fun XpPill(
             Icon(
                 imageVector = Icons.Filled.Bolt,
                 contentDescription = null,
-                tint = SunGoldDeep,
+                tint = SkyCyanDeep,
                 modifier = Modifier.size(18.dp)
             )
             Text(
                 text = "$xp XP",
                 style = MaterialTheme.typography.labelLarge,
-                color = EspressoInk,
+                color = NavyInk,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -424,7 +425,7 @@ fun XpPill(
 }
 
 /**
- * Vibrant no-green BMI spectrum bar (SkyAzure -> SunGold -> FlameOrange -> CoralFlame).
+ * Clean navy-to-sky BMI spectrum bar.
  */
 @Composable
 fun BmiSpectrumBar(
@@ -447,11 +448,11 @@ fun BmiSpectrumBar(
                     .background(
                         Brush.horizontalGradient(
                             colors = listOf(
-                                SkyAzure,
-                                SunGold,
-                                FlameOrange,
-                                CoralFlame,
-                                CoralFlameDeep
+                                PeriwinkleGlow,
+                                SkyCyan,
+                                RoyalBlue,
+                                NavyPrimary,
+                                NavyPrimaryDeep
                             )
                         )
                     )
@@ -464,7 +465,7 @@ fun BmiSpectrumBar(
                     center = Offset(indicatorX, size.height / 2f)
                 )
                 drawCircle(
-                    color = EspressoInk,
+                    color = NavyInk,
                     radius = 6.dp.toPx(),
                     center = Offset(indicatorX, size.height / 2f)
                 )
@@ -475,10 +476,10 @@ fun BmiSpectrumBar(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("Zayıf", style = MaterialTheme.typography.labelSmall, color = SkyAzure)
-            Text("Normal", style = MaterialTheme.typography.labelSmall, color = SunGoldDeep)
-            Text("Fazla", style = MaterialTheme.typography.labelSmall, color = FlameOrange)
-            Text("Obez", style = MaterialTheme.typography.labelSmall, color = CoralFlame)
+            Text("Zayıf", style = MaterialTheme.typography.labelSmall, color = PeriwinkleGlow)
+            Text("Normal", style = MaterialTheme.typography.labelSmall, color = SkyCyanDeep)
+            Text("Fazla", style = MaterialTheme.typography.labelSmall, color = RoyalBlue)
+            Text("Obez", style = MaterialTheme.typography.labelSmall, color = NavyPrimaryDeep)
         }
     }
 }
