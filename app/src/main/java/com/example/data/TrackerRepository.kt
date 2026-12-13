@@ -22,7 +22,7 @@ interface TrackerDataSource {
     fun observeProfile(userId: String): Flow<UserProfile?>
     fun observeDailyLogs(userId: String): Flow<List<DailyLog>>
     fun observeMeals(userId: String): Flow<List<MealEntry>>
-    override suspend fun saveProfile(
+    suspend fun saveProfile(
         userId: String,
         displayName: String,
         heightCm: Double,
@@ -34,13 +34,13 @@ interface TrackerDataSource {
         customCalorieGoal: Int,
         existingProfile: UserProfile?
     ): Result<Unit>
-    override suspend fun saveDailyWeight(
+    suspend fun saveDailyWeight(
         userId: String,
         dateKey: String,
         weightKg: Double,
         existingLog: DailyLog?
     ): Result<Unit>
-    override suspend fun saveDailyWorkout(
+    suspend fun saveDailyWorkout(
         userId: String,
         dateKey: String,
         completed: Boolean,
@@ -48,21 +48,21 @@ interface TrackerDataSource {
         workoutMinutes: Int,
         existingLog: DailyLog?
     ): Result<Unit>
-    override suspend fun saveSteps(
+    suspend fun saveSteps(
         userId: String,
         dateKey: String,
         sensorSteps: Int,
         manualStepOffset: Int,
         existingLog: DailyLog?
     ): Result<Unit>
-    override suspend fun addMeal(
+    suspend fun addMeal(
         userId: String,
         dateKey: String,
         mealType: MealType,
         contents: String,
         calories: Int
     ): Result<Unit>
-    override suspend fun updateMeal(
+    suspend fun updateMeal(
         userId: String,
         mealId: String,
         mealType: MealType,
