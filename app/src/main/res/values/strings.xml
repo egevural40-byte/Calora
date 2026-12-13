@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">AlevAdım</string>
+    <string name="tagline">Serini ateşle, hedefine her gün bir adım yaklaş!</string>
+    <string name="auth_title">AlevAdım ile Enerjini Yakala</string>
+    <string name="auth_subtitle">Kilo, öğün kalorisi, spor ve adım hedeflerini bulutta güvenle sakla; konfetili serini hiç bozma!</string>
+    <string name="auth_google_button">Google ile Devam Et</string>
+    <string name="auth_loading">Giriş yapılıyor…</string>
+    <string name="auth_error_missing_config">Google Giriş yapılandırması bulunamadı.</string>
+    <string name="auth_error_generic">Giriş yapılırken bir sorun oluştu. Lütfen tekrar dene.</string>
+
+    <string name="nav_today">Bugün</string>
+    <string name="nav_meals">Öğünler</string>
+    <string name="nav_progress">İlerleme</string>
+    <string name="nav_goals">Hedefim</string>
+
+    <string name="onboarding_title">Hedef Yolculuğunu Başlat!</string>
+    <string name="onboarding_subtitle">Boy, mevcut kilo ve hedefini gir; BKİ ve günlük kalori planını senin için hemen çıkaralım.</string>
+    <string name="onboarding_start_button">Seriyi Başlat</string>
+
+    <string name="field_display_name">Adın</string>
+    <string name="field_height_cm">Boy (cm)</string>
+    <string name="field_current_weight_kg">Güncel Kilo (kg)</string>
+    <string name="field_target_weight_kg">Hedef Kilo (kg)</string>
+    <string name="field_target_days">Kaç Günde Ulaşmak İstiyorsun?</string>
+    <string name="field_step_goal">Günlük Adım Hedefi</string>
+    <string name="field_custom_calorie">Özel Kalori Hedefi (Opsiyonel)</string>
+
+    <string name="mission_path_title">Günlük Görev Yolu</string>
+    <string name="mission_weight_title">Güncel Kilo</string>
+    <string name="mission_meals_title">Öğün &amp; Kalori</string>
+    <string name="mission_workout_title">Günlük Spor</string>
+    <string name="mission_steps_title">Adım Hedefi</string>
+
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="action_add_meal">Öğün Ekle</string>
+    <string name="action_workout_done">Spor Yaptım!</string>
+    <string name="action_workout_undo">Tamamlandı</string>
+    <string name="action_enable_sensor">Adım Sensörünü Aç</string>
+    <string name="action_sign_out">Çıkış Yap</string>
+
+    <string name="celebration_full_day_title">MUHTEŞEM SERİ!</string>
+    <string name="celebration_full_day_subtitle">Bugünün 4 görevini de tamamladın! Kıvılcım seninle gurur duyuyor.</string>
+    <string name="celebration_continue">Devam Et</string>
+
+    <string name="cd_mascot_kivilcim">Kıvılcım motivasyon maskotu</string>
+    <string name="cd_mascot_celebrate">Kutlama yapan Kıvılcım maskotu</string>
+    <string name="cd_streak_flame">Alevli seri ikonu</string>
+    <string name="cd_delete_meal">Öğünü sil</string>
+</resources>

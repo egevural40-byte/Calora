@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User physical measurements, weight target, duration target, and daily step/calorie preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "heightCm": {
+          "type": "number",
+          "description": "User height in centimeters (80-250)."
+        },
+        "startWeightKg": {
+          "type": "number",
+          "description": "Starting weight in kilograms (20-350)."
+        },
+        "targetWeightKg": {
+          "type": "number",
+          "description": "Target weight in kilograms (20-350), editable anytime."
+        },
+        "targetDays": {
+          "type": "integer",
+          "description": "Target duration in days to reach goal weight (1-1095)."
+        },
+        "goalStartDate": {
+          "type": "string",
+          "description": "Goal start date in yyyy-MM-dd format."
+        },
+        "dailyStepGoal": {
+          "type": "integer",
+          "description": "Daily step count target (500-100000)."
+        },
+        "customCalorieGoal": {
+          "type": "integer",
+          "description": "Optional manual calorie goal override; 0 means auto-calculated from BMI/deficit."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether initial goal setup has been completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "heightCm",
+        "startWeightKg",
+        "targetWeightKg",
+        "targetDays",
+        "goalStartDate",
+        "dailyStepGoal",
+        "customCalorieGoal",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Per-date health log storing daily weight, workout completion, and step counts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date key in yyyy-MM-dd format."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Optional daily recorded weight in kilograms (20-350)."
+        },
+        "workoutCompleted": {
+          "type": "boolean",
+          "description": "Whether the user completed their daily workout."
+        },
+        "workoutType": {
+          "type": "string",
+          "description": "Optional workout category label."
+        },
+        "workoutMinutes": {
+          "type": "integer",
+          "description": "Workout duration in minutes (0-600)."
+        },
+        "sensorSteps": {
+          "type": "integer",
+          "description": "Steps recorded from the device hardware step sensor (0-250000)."
+        },
+        "manualStepOffset": {
+          "type": "integer",
+          "description": "User manual step adjustment offset (-250000 to 250000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "workoutCompleted",
+        "workoutType",
+        "workoutMinutes",
+        "sensorSteps",
+        "manualStepOffset",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "Individual meal item containing category, ingredients/contents description, and calories.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date key in yyyy-MM-dd format."
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"],
+          "description": "Meal slot category."
+        },
+        "contents": {
+          "type": "string",
+          "description": "Description of meal contents and ingredients (1-300 chars)."
+        },
+        "calories": {
+          "type": "integer",
+          "description": "Meal energy content in kilocalories (0-10000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "mealType",
+        "contents",
+        "calories",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Singleton user profile and goal configuration document stored at profileId='main'."
+    },
+    "/users/{userId}/daily_logs/{dateKey}": {
+      "schema": {
+        "$ref": "#/entities/DailyLog"
+      },
+      "description": "Daily health tracking log indexed by yyyy-MM-dd date key."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": {
+        "$ref": "#/entities/MealEntry"
+      },
+      "description": "Per-user meal entries with ingredients and calories tagged by dateKey."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AlevAdım",
+  "description": "Günlük kilo, öğün içeriği ve kalori, spor, adımsayar ve alevli seri sistemi sunan enerjik sağlıklı yaşam uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

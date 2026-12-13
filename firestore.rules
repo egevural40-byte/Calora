@@ -1,0 +1,204 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default-deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened security helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateKey(d) {
+      return d is string && d.size() == 10 && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.displayName is string &&
+             data.displayName.size() <= 80 &&
+             data.heightCm is number &&
+             data.heightCm >= 80 && data.heightCm <= 250 &&
+             data.startWeightKg is number &&
+             data.startWeightKg >= 20 && data.startWeightKg <= 350 &&
+             data.targetWeightKg is number &&
+             data.targetWeightKg >= 20 && data.targetWeightKg <= 350 &&
+             data.targetDays is int &&
+             data.targetDays >= 1 && data.targetDays <= 1095 &&
+             isValidDateKey(data.goalStartDate) &&
+             data.dailyStepGoal is int &&
+             data.dailyStepGoal >= 500 && data.dailyStepGoal <= 100000 &&
+             data.customCalorieGoal is int &&
+             data.customCalorieGoal >= 0 && data.customCalorieGoal <= 10000 &&
+             data.onboardingCompleted is bool;
+    }
+
+    function isValidDailyLog(data, userId, dateKey) {
+      return data.userId is string &&
+             data.userId == userId &&
+             isValidDateKey(data.dateKey) &&
+             data.dateKey == dateKey &&
+             (!('weightKg' in data) || data.weightKg == null || (data.weightKg is number && data.weightKg >= 20 && data.weightKg <= 350)) &&
+             data.workoutCompleted is bool &&
+             data.workoutType is string &&
+             data.workoutType.size() <= 40 &&
+             data.workoutMinutes is int &&
+             data.workoutMinutes >= 0 && data.workoutMinutes <= 600 &&
+             data.sensorSteps is int &&
+             data.sensorSteps >= 0 && data.sensorSteps <= 250000 &&
+             data.manualStepOffset is int &&
+             data.manualStepOffset >= -250000 && data.manualStepOffset <= 250000;
+    }
+
+    function isValidMealEntry(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             isValidDateKey(data.dateKey) &&
+             data.mealType is string &&
+             data.mealType in ['BREAKFAST', 'LUNCH', 'DINNER', 'SNACK'] &&
+             data.contents is string &&
+             data.contents.size() >= 1 && data.contents.size() <= 300 &&
+             data.calories is int &&
+             data.calories >= 0 && data.calories <= 10000;
+    }
+
+    // 1. User Profile & Goals: /users/{userId}/profile/{profileId}
+    match /users/{userId}/profile/{profileId} {
+      allow get: if isOwner(userId) && isValidId(profileId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       profileId == 'main' &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'heightCm', 'startWeightKg',
+                         'targetWeightKg', 'targetDays', 'goalStartDate',
+                         'dailyStepGoal', 'customCalorieGoal', 'onboardingCompleted',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'heightCm', 'startWeightKg',
+                         'targetWeightKg', 'targetDays', 'goalStartDate',
+                         'dailyStepGoal', 'customCalorieGoal', 'onboardingCompleted',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt);
+
+      allow update: if isOwner(userId) &&
+                       profileId == 'main' &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'heightCm', 'startWeightKg', 'targetWeightKg',
+                           'targetDays', 'goalStartDate', 'dailyStepGoal',
+                           'customCalorieGoal', 'onboardingCompleted', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && profileId == 'main';
+    }
+
+    // 2. Daily Health Logs: /users/{userId}/daily_logs/{dateKey}
+    match /users/{userId}/daily_logs/{dateKey} {
+      allow get: if isOwner(userId) && isValidDateKey(dateKey);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidDateKey(dateKey) &&
+                       incoming().keys().hasAll([
+                         'userId', 'dateKey', 'workoutCompleted', 'workoutType',
+                         'workoutMinutes', 'sensorSteps', 'manualStepOffset',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'dateKey', 'weightKg', 'workoutCompleted',
+                         'workoutType', 'workoutMinutes', 'sensorSteps',
+                         'manualStepOffset', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidDailyLog(incoming(), userId, dateKey) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt);
+
+      allow update: if isOwner(userId) &&
+                       isValidDateKey(dateKey) &&
+                       isValidDailyLog(incoming(), userId, dateKey) &&
+                       incoming().userId == existing().userId &&
+                       incoming().dateKey == existing().dateKey &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       (
+                         // Action: Log/update daily weight
+                         incoming().diff(existing()).affectedKeys().hasOnly(['weightKg', 'updatedAt']) ||
+                         // Action: Toggle/update daily workout
+                         incoming().diff(existing()).affectedKeys().hasOnly(['workoutCompleted', 'workoutType', 'workoutMinutes', 'updatedAt']) ||
+                         // Action: Sync sensor steps or adjust manual steps
+                         incoming().diff(existing()).affectedKeys().hasOnly(['sensorSteps', 'manualStepOffset', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['sensorSteps', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['manualStepOffset', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidDateKey(dateKey);
+    }
+
+    // 3. Meal Entries: /users/{userId}/meals/{mealId}
+    match /users/{userId}/meals/{mealId} {
+      allow get: if isOwner(userId) && isValidId(mealId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(mealId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'dateKey', 'mealType', 'contents',
+                         'calories', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'dateKey', 'mealType', 'contents',
+                         'calories', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidMealEntry(incoming(), userId) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(mealId) &&
+                       isValidMealEntry(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().dateKey == existing().dateKey &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'mealType', 'contents', 'calories', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(mealId);
+    }
+  }
+}
