@@ -329,7 +329,8 @@ class TrackerViewModel(
         editingMealId: String?,
         mealType: MealType,
         contents: String,
-        calories: Int
+        calories: Int,
+        onSavedMealId: ((String) -> Unit)? = null
     ) {
         val ready = uiState.value as? TrackerUiState.Ready ?: return
         val before = ready.missionProgress
@@ -337,13 +338,13 @@ class TrackerViewModel(
 
         viewModelScope.launch {
             _isSaving.value = true
-            val result = if (editingMealId.isNullOrBlank()) {
-                repository.addMeal(currentUserId, dateKey, mealType, contents, calories)
-            } else {
-                repository.updateMeal(currentUserId, editingMealId, mealType, contents, calories)
-            }
-            if (result.isSuccess) {
-                if (editingMealId.isNullOrBlank()) {
+            if (editingMealId.isNullOrBlank()) {
+                val result = repository.addMeal(currentUserId, dateKey, mealType, contents, calories)
+                if (result.isSuccess) {
+                    val newId = result.getOrNull().orEmpty()
+                    if (newId.isNotBlank()) {
+                        onSavedMealId?.invoke(newId)
+                    }
                     emitCelebrationIfProgressed(
                         before = before,
                         after = before.copy(mealsDone = true),
@@ -352,19 +353,27 @@ class TrackerViewModel(
                         xpGain = 25
                     )
                 } else {
-                    _snackbarMessages.tryEmit("Öğün güncellendi.")
+                    _snackbarMessages.tryEmit("Öğün kaydedilemedi.")
                 }
             } else {
-                _snackbarMessages.tryEmit("Öğün kaydedilemedi.")
+                val result = repository.updateMeal(currentUserId, editingMealId, mealType, contents, calories)
+                if (result.isSuccess) {
+                    onSavedMealId?.invoke(editingMealId)
+                    _snackbarMessages.tryEmit("Öğün güncellendi.")
+                } else {
+                    _snackbarMessages.tryEmit("Öğün kaydedilemedi.")
+                }
             }
             _isSaving.value = false
         }
     }
 
-    fun deleteMeal(mealId: String) {
+    fun deleteMeal(mealId: String, onDeleted: ((String) -> Unit)? = null) {
         viewModelScope.launch {
             val result = repository.deleteMeal(currentUserId, mealId)
-            if (result.isFailure) {
+            if (result.isSuccess) {
+                onDeleted?.invoke(mealId)
+            } else {
                 _snackbarMessages.tryEmit("Öğün silinemedi.")
             }
         }

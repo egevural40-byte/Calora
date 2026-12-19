@@ -2,36 +2,53 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Crisp White & Motivational Light/Deep Navy Palette
-val NavyPrimary = Color(0xFF14346B)
-val NavyPrimaryDeep = Color(0xFF0D254C)
-val NavyPrimarySoft = Color(0xFFDCE9FF)
-val NavyPrimaryContainer = Color(0xFFD9E8FF)
+// Calora v2.0 Energetic Modern Palette: Crisp White + Vibrant Coral/Orange + Electric Emerald + Ocean Blue
+val CoralEnergy = Color(0xFFFF5A36)
+val CoralEnergyDeep = Color(0xFFD93B1A)
+val CoralEnergySoft = Color(0xFFFFEDE8)
+val EnergyOrange = Color(0xFFFF8A3D)
+val EnergyOrangeSoft = Color(0xFFFFF3E6)
 
-val RoyalBlue = Color(0xFF2563EB)
-val RoyalBlueDeep = Color(0xFF1D4ED8)
-val RoyalBlueSoft = Color(0xFFE0EEFF)
+val ElectricGreen = Color(0xFF00C875)
+val ElectricGreenDeep = Color(0xFF009B5A)
+val ElectricGreenSoft = Color(0xFFE5FAF0)
 
-val SkyCyan = Color(0xFF0EA5E9)
-val SkyCyanDeep = Color(0xFF0284C7)
-val SkyCyanSoft = Color(0xFFDFF4FF)
+val OceanBlue = Color(0xFF2563EB)
+val OceanBlueDeep = Color(0xFF1D4ED8)
+val OceanBlueSoft = Color(0xFFE8F1FF)
+val AquaCyan = Color(0xFF0EA5E9)
+val AquaCyanDeep = Color(0xFF0284C7)
+val AquaCyanSoft = Color(0xFFE0F4FF)
 
-val PeriwinkleGlow = Color(0xFF60A5FA)
-val AlertCrimson = Color(0xFFDC2626)
+// Keep semantic aliases used across screens so all existing screens stay clean & vibrant
+val NavyPrimary = CoralEnergy
+val NavyPrimaryDeep = CoralEnergyDeep
+val NavyPrimarySoft = CoralEnergySoft
+
+val RoyalBlue = OceanBlue
+val RoyalBlueDeep = OceanBlueDeep
+val RoyalBlueSoft = OceanBlueSoft
+
+val SkyCyan = ElectricGreen
+val SkyCyanDeep = ElectricGreenDeep
+val SkyCyanSoft = ElectricGreenSoft
+
+val PeriwinkleGlow = AquaCyan
+val AlertCrimson = Color(0xFFEF4444)
 val AlertCrimsonSoft = Color(0xFFFEE2E2)
 
-// Crisp White & Ice-Navy Light Surfaces
-val IceWhiteBg = Color(0xFFF5F8FD)
+// Crisp White Light Surfaces
+val IceWhiteBg = Color(0xFFF6F8FC)
 val PureWhiteCard = Color(0xFFFFFFFF)
-val IceSurfaceVariant = Color(0xFFEAF1FC)
-val IceOutline = Color(0xFFD8E4F5)
-val NavyInk = Color(0xFF0E1B36)
-val NavyMuted = Color(0xFF5A6D8C)
+val IceSurfaceVariant = Color(0xFFEEF3FA)
+val IceOutline = Color(0xFFDFE6F2)
+val NavyInk = Color(0xFF101828)
+val NavyMuted = Color(0xFF5D6B82)
 
-// Cohesive Midnight Navy Dark Surfaces
-val MidnightBg = Color(0xFF0A1428)
-val MidnightCard = Color(0xFF12213D)
-val MidnightVariant = Color(0xFF1A2E52)
-val MidnightOutline = Color(0xFF27406B)
-val IceOffWhite = Color(0xFFF1F6FF)
-val SlateLight = Color(0xFF9FB3D4)
+// Sleek Modern Dark Mode Surfaces
+val MidnightBg = Color(0xFF0D111A)
+val MidnightCard = Color(0xFF161E2E)
+val MidnightVariant = Color(0xFF1F2A3F)
+val MidnightOutline = Color(0xFF2D3B55)
+val IceOffWhite = Color(0xFFF4F7FC)
+val SlateLight = Color(0xFFA0AEC6)

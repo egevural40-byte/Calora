@@ -61,7 +61,7 @@ interface TrackerDataSource {
         mealType: MealType,
         contents: String,
         calories: Int
-    ): Result<Unit>
+    ): Result<String>
     suspend fun updateMeal(
         userId: String,
         mealId: String,
@@ -376,7 +376,7 @@ class TrackerRepository(
         mealType: MealType,
         contents: String,
         calories: Int
-    ): Result<Unit> {
+    ): Result<String> {
         var docPath = "users/$userId/meals"
         return try {
             val uid = requireUserId(userId)
@@ -395,7 +395,7 @@ class TrackerRepository(
                 "updatedAt" to FieldValue.serverTimestamp()
             )
             docRef.set(payload).await()
-            Result.success(Unit)
+            Result.success(docRef.id)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

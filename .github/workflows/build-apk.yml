@@ -29,12 +29,17 @@ jobs:
       - name: Restore Firebase google-services.json if configured
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
             echo "Restored app/google-services.json from secret."
           else
             echo "GOOGLE_SERVICES_JSON secret not set; building without google-services.json."
+          fi
+          if [ -n "$GEMINI_API_KEY" ]; then
+            printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > .env
+            echo "Configured GEMINI_API_KEY in .env from secret."
           fi
 
       - name: Generate debug keystore for APK signing
@@ -62,32 +67,34 @@ jobs:
 
       - name: Prepare APK asset
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Calora-v1.0.0.apk
-          ls -lh Calora-v1.0.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Calora-v2.0.0.apk
+          ls -lh Calora-v2.0.0.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Calora-APK
-          path: Calora-v1.0.0.apk
+          path: Calora-v2.0.0.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Calora v1.0.0
+          tag_name: v2.0.0
+          name: Calora v2.0.0
           make_latest: true
-          files: Calora-v1.0.0.apk
+          files: Calora-v2.0.0.apk
           body: |
-            ### Calora v1.0.0 (Ücretsiz Android APK)
+            ### Calora v2.0.0 (Büyük Yenilik Sürümü)
 
-            - **Yeni isim & kimlik:** Calora
-            - **Ferah Tema:** Beyaz ağırlıklı, açık & koyu lacivert motivasyonlu tasarım
-            - **Ana Ekran Widget'ı:** Cal AI tarzı dairesel ilerleme halkalı günlük kalori ve kalan kalori widget'ı
+            - **AI Görsel Kalori Tanıma (Cal AI Tarzı):** Yemek fotoğrafı çek / galeriden seç → Gemini Vision AI yemek adı, porsiyon, kalori ve makroları (P/K/Y) otomatik doldursun; dilediğin gibi elle düzenle!
+            - **Haftalık Öğün Planı & Fotoğraflı Günlük:** Haftanın her günü için öğün ve bildirim saati planla, saatinde hatırlatma al, geçmiş öğünleri fotoğraf thumbnail + saat + makro ile takip et!
+            - **Kişisel Antrenman & İnteraktif Set/Mola Modu:** Hareket, set, tekrar/süre ve dinlenme süreni kendin gir; bildirimle tek dokunuşla aç, "SETİ BİTİRDİM" ile geri sayım molası ve sesli/titreşimli uyarılarla akışı tamamla!
+            - **Su Takibi & Akıllı Widget:** Günlük su hedefi + düzenli bildirimler; ana ekranda kalan kalori, su miktarı, sıradaki öğün/antrenman ve tek tıkla "+1 Bardak Su" / "Fotoğraf Ekle" butonları!
+            - **Canlı & Modern Arayüz:** Mercan/turuncu, elektrik yeşili, okyanus mavisi gradyanlar ve isteğe bağlı modern Koyu Mod!
 
             #### Telefona Kurulum
-            1. Aşağıdaki **`Calora-v1.0.0.apk`** dosyasına dokunup indirin.
-            2. İnen APK dosyasını açın ve gerekirse *"Bilinmeyen uygulamalara izin ver"* seçeneğini onaylayıp **Yükle**'ye basın.
-            3. Ana ekrana basılı tutup **Widget'lar > Calora Kalori** kartını ana ekranınıza ekleyin.
+            1. **`Calora-v2.0.0.apk`** dosyasını indirip açın (eski Calora sürümünüzdeki veriler korunur).
+            2. Gerekirse *"Bilinmeyen uygulamalara izin ver"* onayını verip **Yükle / Güncelle**'ye basın.
+            3. AI fotoğraf analizi için uygulama içinden (**Hedefim → Gemini API Anahtarı**) veya fotoğraf analiz butonuna bastığınızda açılan kutudan ücretsiz API anahtarınızı girebilirsiniz (`aistudio.google.com/apikey`).
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

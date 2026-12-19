@@ -27,16 +27,21 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Scale
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -65,11 +70,18 @@ import com.example.data.DateKeys
 import com.example.data.DayChainItem
 import com.example.ui.components.FlameStreakPill
 import com.example.ui.components.XpPill
+import com.example.ui.theme.AquaCyan
+import com.example.ui.theme.CoralEnergy
+import com.example.ui.theme.ElectricGreen
+import com.example.ui.theme.EnergyOrange
 import com.example.ui.theme.IceOutline
 import com.example.ui.theme.NavyInk
 import com.example.ui.theme.NavyPrimary
 import com.example.ui.theme.NavyPrimaryDeep
 import com.example.ui.theme.NavyPrimarySoft
+import com.example.ui.theme.OceanBlue
+import com.example.ui.theme.OceanBlueDeep
+import com.example.ui.theme.OceanBlueSoft
 import com.example.ui.theme.RoyalBlue
 import com.example.ui.theme.RoyalBlueDeep
 import com.example.ui.theme.RoyalBlueSoft
@@ -84,6 +96,11 @@ import kotlin.math.abs
 fun TodayScreen(
     state: TrackerUiState.Ready,
     sensorActive: Boolean,
+    waterMl: Int = 0,
+    waterGoalMl: Int = 2500,
+    glassSizeMl: Int = 250,
+    onAddWater: (Int) -> Unit = {},
+    onOpenWaterSettings: () -> Unit = {},
     onSelectDate: (String) -> Unit,
     onOpenWeightSheet: () -> Unit,
     onOpenMealSheet: () -> Unit,
@@ -192,6 +209,17 @@ fun TodayScreen(
                             .testTag("summary_steps_card")
                     )
                 }
+            }
+
+            // 3b. Water Tracker Card (Su Takibi)
+            item {
+                WaterTrackerCard(
+                    waterMl = waterMl,
+                    goalMl = waterGoalMl,
+                    glassSizeMl = glassSizeMl,
+                    onAddWater = onAddWater,
+                    onOpenSettings = onOpenWaterSettings
+                )
             }
 
             // 4. Duolingo-Style Winding Daily Mission Path ("Günlük Görev Yolu")
@@ -528,6 +556,138 @@ private fun MascotMotivationCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WaterTrackerCard(
+    waterMl: Int,
+    goalMl: Int,
+    glassSizeMl: Int,
+    onAddWater: (Int) -> Unit,
+    onOpenSettings: () -> Unit
+) {
+    val safeGoal = goalMl.coerceAtLeast(500)
+    val ratio = (waterMl.toFloat() / safeGoal.toFloat()).coerceIn(0f, 1f)
+    val glasses = waterMl / glassSizeMl.coerceAtLeast(100)
+    val animatedWater by animateFloatAsState(
+        targetValue = ratio,
+        animationSpec = spring(stiffness = Spring.StiffnessLow),
+        label = "water_progress"
+    )
+
+    Card(
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.2.dp, OceanBlue.copy(alpha = 0.25f))
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = OceanBlueSoft,
+                        modifier = Modifier.size(38.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Filled.WaterDrop, contentDescription = null, tint = OceanBlue, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                    Column {
+                        Text("Su Takibi", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text(
+                            text = "$waterMl / $safeGoal ml • $glasses bardak",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = OceanBlueDeep
+                        )
+                    }
+                }
+                IconButton(onClick = onOpenSettings) {
+                    Icon(Icons.Filled.NotificationsActive, contentDescription = "Su hatırlatıcı ayarları", tint = OceanBlue)
+                }
+            }
+
+            // Smooth ocean-blue -> aqua -> emerald gradient progress bar
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(10.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(OceanBlueSoft)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(animatedWater)
+                        .height(10.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            Brush.horizontalGradient(listOf(OceanBlue, AquaCyan, ElectricGreen))
+                        )
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier
+                        .clickable { onAddWater(-glassSizeMl) }
+                        .padding(vertical = 0.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Filled.Remove, contentDescription = "Azalt", modifier = Modifier.size(16.dp))
+                        Text("$glassSizeMl ml", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = OceanBlue,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { onAddWater(glassSizeMl) }
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Filled.Add, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("1 Bardak ($glassSizeMl ml)", style = MaterialTheme.typography.labelMedium, color = Color.White, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = OceanBlueSoft,
+                    modifier = Modifier.clickable { onAddWater(500) }
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("+500", style = MaterialTheme.typography.labelMedium, color = OceanBlueDeep, fontWeight = FontWeight.Bold)
+                    }
+                }
             }
         }
     }

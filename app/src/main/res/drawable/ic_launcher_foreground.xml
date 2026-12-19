@@ -5,15 +5,13 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Subtle ice-blue track ring -->
     <path
         android:fillColor="#00000000"
         android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
-        android:strokeAlpha="0.24"
+        android:strokeAlpha="0.28"
         android:strokeColor="#FFFFFF"
         android:strokeWidth="6.5" />
 
-    <!-- Crisp white & sky-cyan progress ring arc -->
     <path
         android:fillColor="#00000000"
         android:pathData="M54,24 A30,30 0 1,1 26.8,66.7"
@@ -21,15 +19,13 @@
         android:strokeLineCap="round"
         android:strokeWidth="6.5" />
 
-    <!-- Inner sky-blue accent arc -->
     <path
         android:fillColor="#00000000"
         android:pathData="M54,24 A30,30 0 0,1 83.2,47.3"
-        android:strokeColor="#38BDF8"
+        android:strokeColor="#00E085"
         android:strokeLineCap="round"
         android:strokeWidth="6.5" />
 
-    <!-- Clean stylized C / calorie spark motif -->
     <path
         android:fillColor="#00000000"
         android:pathData="M62,43.5 C59.2,40.8 55.6,39.5 52,40.2 C44.8,41.6 40.5,48.6 41.8,56 C43,62.8 49.2,67.5 56,66.5 C58.6,66.1 60.8,65 62.6,63.4"
@@ -37,7 +33,6 @@
         android:strokeLineCap="round"
         android:strokeWidth="5.2" />
 
-    <!-- Motivational spark dot -->
     <path
         android:fillColor="#38BDF8"
         android:pathData="M66.5,53.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />

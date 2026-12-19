@@ -116,7 +116,7 @@ class LocalTrackerRepository(context: Context) : TrackerDataSource {
         mealType: MealType,
         contents: String,
         calories: Int
-    ): Result<Unit> = runCatching {
+    ): Result<String> = runCatching {
         val safeContents = contents.trim().take(300)
         require(safeContents.isNotEmpty()) { "Öğün içeriği boş bırakılamaz." }
         val safeCalories = calories.coerceIn(0, 10000).toLong()
@@ -133,6 +133,7 @@ class LocalTrackerRepository(context: Context) : TrackerDataSource {
             val updated = listOf(entry) + mealsFlow.value
             writeMeals(updated)
             mealsFlow.value = updated
+            id
         }
     }
 

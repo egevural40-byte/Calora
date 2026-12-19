@@ -19,7 +19,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Sensors
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -27,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,6 +63,12 @@ fun GoalsScreen(
     hasSensorPermission: Boolean,
     sensorActive: Boolean,
     onRequestSensorPermission: () -> Unit,
+    darkModeEnabled: Boolean = false,
+    onToggleDarkMode: (Boolean) -> Unit = {},
+    geminiApiKey: String = "",
+    onSaveGeminiApiKey: (String) -> Unit = {},
+    onOpenWaterSettings: () -> Unit = {},
+    waterGoalSummary: String = "2500 ml / gün",
     onSaveGoals: (
         displayName: String,
         heightCm: Double,
@@ -246,6 +256,83 @@ fun GoalsScreen(
                                 .fillMaxWidth()
                                 .testTag("goals_save_button")
                         )
+                    }
+                }
+            }
+
+            // Appearance, Water Reminder & AI Settings Card
+            item {
+                var keyDraft by remember(geminiApiKey) { mutableStateOf(geminiApiKey) }
+                Card(
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(Icons.Filled.DarkMode, contentDescription = null, tint = NavyPrimary)
+                                Column {
+                                    Text("Modern Koyu Mod", style = MaterialTheme.typography.titleMedium)
+                                    Text("Gece kullanımı için göz yormayan tema", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                            Switch(checked = darkModeEnabled, onCheckedChange = onToggleDarkMode)
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(Icons.Filled.WaterDrop, contentDescription = null, tint = RoyalBlue)
+                                Column {
+                                    Text("Su Hatırlatıcı", style = MaterialTheme.typography.titleMedium)
+                                    Text(waterGoalSummary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                            OutlinedButton(onClick = onOpenWaterSettings, shape = RoundedCornerShape(12.dp)) {
+                                Text("Ayarla")
+                            }
+                        }
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = NavyPrimary)
+                            Text("AI Yemek Analizi (Gemini API)", style = MaterialTheme.typography.titleMedium)
+                        }
+                        OutlinedTextField(
+                            value = keyDraft,
+                            onValueChange = { keyDraft = it.trim() },
+                            label = { Text("Gemini API Anahtarı (İsteğe Bağlı)") },
+                            placeholder = { Text("aistudio.google.com/apikey") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        OutlinedButton(
+                            onClick = { onSaveGeminiApiKey(keyDraft) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("API Anahtarını Kaydet")
+                        }
                     }
                 }
             }

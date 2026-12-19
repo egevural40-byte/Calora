@@ -11,6 +11,7 @@
 
     <string name="nav_today">Bugün</string>
     <string name="nav_meals">Öğünler</string>
+    <string name="nav_workout">Antrenman</string>
     <string name="nav_progress">İlerleme</string>
     <string name="nav_goals">Hedefim</string>
 
